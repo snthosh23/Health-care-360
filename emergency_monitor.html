@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Tracking - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar" style="background: #ef4444;">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='admin.html' style="color: white;">
+                <i class="fa-solid fa-truck-medical"></i> Emergency Dispatch Hub
+            </a>
+            <div style="font-weight: 600; color: white;">
+                <a href="admin.html" style="color: white;"><i class="fa-solid fa-arrow-left"></i> Back to Console</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: left; margin-bottom: 20px; color: var(--danger);"><i
+                class="fa-solid fa-earth-americas"></i> Live SOS Tracking</h2>
+
+        <div class="card" style="border-left: 5px solid var(--danger);">
+            <h3 style="margin-bottom: 15px;">Active Alerts</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <tr style="border-bottom: 2px solid var(--border); color: var(--text-light);">
+                    <th style="padding-bottom: 10px;">Patient Name</th>
+                    <th style="padding-bottom: 10px;">Coordinates</th>
+                    <th style="padding-bottom: 10px;">Status</th>
+                    <th style="padding-bottom: 10px;">Action</th>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 15px 0; font-weight: 500;">John Doe</td>
+                    <td style="color: var(--text-light);"><i class="fa-solid fa-location-arrow"></i> 12.9716, 77.5946
+                    </td>
+                    <td style="color: var(--danger); font-weight: 600;"><i class="fa-solid fa-siren-on"
+                            style="animation: pulse 1s infinite;"></i> Dispatched</td>
+                    <td><button class="btn btn-danger"
+                            style="padding: 5px 15px; border-radius: 5px; animation: none;">Force Refresh Map</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card" style="height: 500px; padding: 0; overflow: hidden; position: relative;">
+            <div id="ambulanceMap" style="width: 100%; height: 100%;"></div>
+        </div>
+    </main>
+
+    <!-- Leaflet CSS and JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize map
+            const map = L.map('ambulanceMap').setView([12.9716, 77.5946], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Custom ambulance icon
+            const ambulanceIcon = L.divIcon({
+                html: '<i class="fa-solid fa-truck-medical" style="color: var(--danger); font-size: 24px; text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);"></i>',
+                className: 'ambulance-marker',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            });
+
+            const ambulanceMarker = L.marker([12.9716, 77.5946], { icon: ambulanceIcon }).addTo(map);
+            ambulanceMarker.bindPopup('<b>Ambulance AMB-001</b><br>Status: En Route').openPopup();
+
+            // Fetch live location from our new API
+            async function fetchAmbulanceLocation() {
+                try {
+                    const response = await fetch('http://localhost:5000/api/emergency/ambulance/location/AMB-001');
+                    if (response.ok) {
+                        const resData = await response.json();
+                        const { lat, lng, status, eta_minutes } = resData.data;
+
+                        // Slightly shift the marker to simulate movement for the demo
+                        const newLat = lat + (Math.random() - 0.5) * 0.005;
+                        const newLng = lng + (Math.random() - 0.5) * 0.005;
+
+                        ambulanceMarker.setLatLng([newLat, newLng]);
+                        ambulanceMarker.setPopupContent(`<b>Ambulance AMB-001</b><br>Status: ${status}<br>ETA: ${eta_minutes} mins`);
+                        map.panTo([newLat, newLng]);
+                    }
+                } catch (error) {
+                    console.error("Error fetching ambulance location:", error);
+                }
+            }
+
+            // Update every 3 seconds
+            setInterval(fetchAmbulanceLocation, 3000);
+        });
+    </script>
+</body>
+
+</html>

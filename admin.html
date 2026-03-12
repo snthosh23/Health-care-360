@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar" style="background: #0f172a;">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='../index.html' style="color: white;">
+                <i class="fa-solid fa-shield-halved"></i> Admin Console
+            </a>
+            <div style="font-weight: 600; color: white;">
+                System Administrator
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fa-solid fa-users-gear"></i> Manage Users</a></li>
+                <li><a href="#"><i class="fa-solid fa-hospital"></i> Hospitals</a></li>
+                <li><a href="emergency_monitor.html" style="color: var(--danger);"><i
+                            class="fa-solid fa-truck-fast"></i> Emergency Alerts</a></li>
+                <li><a href="../index.html" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i>
+                        Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2 style="text-align: left; margin-bottom: 30px; color: var(--text);">System Overview</h2>
+
+            <div class="grid-cards">
+                <div class="card stat-card">
+                    <i class="fa-solid fa-users"
+                        style="color: var(--primary); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 0;">1,254</h3>
+                    <p>Total Patients</p>
+                </div>
+                <div class="card stat-card" style="border-top-color: var(--accent);">
+                    <i class="fa-solid fa-user-doctor"
+                        style="color: var(--accent); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--accent); margin-bottom: 0;">45</h3>
+                    <p>Active Doctors</p>
+                </div>
+                <div class="card stat-card" style="border-top-color: var(--danger);">
+                    <i class="fa-solid fa-truck-medical"
+                        style="color: var(--danger); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--danger); margin-bottom: 0;">3</h3>
+                    <p>Active Emergencies</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

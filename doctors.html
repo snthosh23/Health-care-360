@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='../index.html'>
+                <i class="fa-solid fa-heart-pulse"></i> Patient Portal
+            </a>
+            <div style="font-weight: 600; color: var(--primary);">
+                <a href="patient.html" style="color: var(--primary);"><i class="fa-solid fa-arrow-left"></i> Back to
+                    Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 style="text-align: left; margin-bottom: 0; color: var(--text);">Our Specialists</h2>
+                <div style="position: relative;">
+                    <input type="text" placeholder="Search by name or specialty..."
+                        style="padding: 10px 40px 10px 15px; border-radius: 50px; border: 1px solid var(--border); width: 300px; outline: none;">
+                    <i class="fa-solid fa-search"
+                        style="position: absolute; right: 15px; top: 12px; color: var(--text-light);"></i>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <!-- Doctor 1 -->
+                <div class="card" style="padding: 0; border: none;">
+                    <img src="../img/doctor1.png" class="card-img" alt="Dr. Sarah Johnson">
+                    <div class="card-body">
+                        <span class="badge" style="margin-bottom: 0.5rem">Cardiologist</span>
+                        <h3 class="card-title">Dr. Sarah Johnson</h3>
+                        <p class="card-text" style="margin-bottom: 10px;"><i class="fa-solid fa-briefcase"
+                                style="color: var(--primary); width: 20px;"></i> 15 Years Experience</p>
+                        <p class="card-text" style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;"><i
+                                class="fa-solid fa-star" style="color: #f59e0b;"></i> 4.9 (120 Reviews)</p>
+                        <p class="card-text" style="font-weight: 600; color: var(--text);"><i
+                                class="fa-solid fa-money-bill-wave" style="color: var(--accent); width: 20px;"></i>
+                            Consultation: $150</p>
+                        <a href="payment.html?doctor=Dr.%20Sarah%20Johnson&fee=150" class="btn btn-primary"
+                            style="width: 100%; display: block; margin-top: 15px;">Book & Pay</a>
+                    </div>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="card" style="padding: 0; border: none;">
+                    <img src="../img/doctor2.png" class="card-img" alt="Dr. Michael Chen">
+                    <div class="card-body">
+                        <span class="badge" style="margin-bottom: 0.5rem">Neurologist</span>
+                        <h3 class="card-title">Dr. Michael Chen</h3>
+                        <p class="card-text" style="margin-bottom: 10px;"><i class="fa-solid fa-briefcase"
+                                style="color: var(--primary); width: 20px;"></i> 12 Years Experience</p>
+                        <p class="card-text" style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;"><i
+                                class="fa-solid fa-star" style="color: #f59e0b;"></i> 4.8 (95 Reviews)</p>
+                        <p class="card-text" style="font-weight: 600; color: var(--text);"><i
+                                class="fa-solid fa-money-bill-wave" style="color: var(--accent); width: 20px;"></i>
+                            Consultation: $180</p>
+                        <a href="payment.html?doctor=Dr.%20Michael%20Chen&fee=180" class="btn btn-primary"
+                            style="width: 100%; display: block; margin-top: 15px;">Book & Pay</a>
+                    </div>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="card" style="padding: 0; border: none;">
+                    <img src="../img/doctor3.png" class="card-img" alt="Dr. Emily Williams">
+                    <div class="card-body">
+                        <span class="badge" style="margin-bottom: 0.5rem">Pediatrician</span>
+                        <h3 class="card-title">Dr. Emily Williams</h3>
+                        <p class="card-text" style="margin-bottom: 10px;"><i class="fa-solid fa-briefcase"
+                                style="color: var(--primary); width: 20px;"></i> 8 Years Experience</p>
+                        <p class="card-text" style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;"><i
+                                class="fa-solid fa-star" style="color: #f59e0b;"></i> 5.0 (200 Reviews)</p>
+                        <p class="card-text" style="font-weight: 600; color: var(--text);"><i
+                                class="fa-solid fa-money-bill-wave" style="color: var(--accent); width: 20px;"></i>
+                            Consultation: $100</p>
+                        <a href="payment.html?doctor=Dr.%20Emily%20Williams&fee=100" class="btn btn-primary"
+                            style="width: 100%; display: block; margin-top: 15px;">Book & Pay</a>
+                    </div>
+                </div>
+
+                <!-- Doctor 4 -->
+                <div class="card" style="padding: 0; border: none;">
+                    <img src="../img/doctor4.png" class="card-img" alt="Dr. James Wilson">
+                    <div class="card-body">
+                        <span class="badge" style="margin-bottom: 0.5rem">Orthopedic</span>
+                        <h3 class="card-title">Dr. James Wilson</h3>
+                        <p class="card-text" style="margin-bottom: 10px;"><i class="fa-solid fa-briefcase"
+                                style="color: var(--primary); width: 20px;"></i> 20 Years Experience</p>
+                        <p class="card-text" style="font-size: 0.9rem; color: #64748b; margin-bottom: 10px;"><i
+                                class="fa-solid fa-star" style="color: #f59e0b;"></i> 4.7 (150 Reviews)</p>
+                        <p class="card-text" style="font-weight: 600; color: var(--text);"><i
+                                class="fa-solid fa-money-bill-wave" style="color: var(--accent); width: 20px;"></i>
+                            Consultation: $160</p>
+                        <a href="payment.html?doctor=Dr.%20James%20Wilson&fee=160" class="btn btn-primary"
+                            style="width: 100%; display: block; margin-top: 15px;">Book & Pay</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

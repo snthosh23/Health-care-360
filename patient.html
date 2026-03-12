@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='../index.html'>
+                <i class="fa-solid fa-heart-pulse"></i> Patient Portal
+            </a>
+            <div style="font-weight: 600; color: var(--primary);">
+                <i class="fa-solid fa-user-circle" style="font-size: 1.5rem; vertical-align: middle;"></i> John Doe
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="doctors.html"><i class="fa-solid fa-user-doctor"></i> Find Doctor</a></li>
+                <li><a href="iot_monitor.html"><i class="fa-solid fa-microchip"></i> Live Vitals</a></li>
+                <li><a href="#"><i class="fa-solid fa-vial"></i> Lab Tests</a></li>
+                <li><a href="#"><i class="fa-solid fa-qrcode"></i> Identity QR</a></li>
+                <li><a href="../index.html" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i>
+                        Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2 style="text-align: left; margin-bottom: 30px; color: var(--text);">Overview</h2>
+
+            <div class="grid-cards">
+                <div class="card stat-card">
+                    <i class="fa-solid fa-calendar-check"
+                        style="color: var(--primary); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 0;">2</h3>
+                    <p>Upcoming Appointments</p>
+                </div>
+                <div class="card stat-card" style="border-top-color: var(--accent);">
+                    <i class="fa-solid fa-file-medical"
+                        style="color: var(--accent); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--accent); margin-bottom: 0;">1</h3>
+                    <p>Pending Lab Reports</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px; text-align: center;">
+                <h3 style="margin-bottom: 20px;">Your Digital Health QR</h3>
+                <div
+                    style="padding: 20px; background: white; display: inline-block; border-radius: var(--radius); box-shadow: var(--shadow);">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=PatientID_12345"
+                        alt="QR Code">
+                </div>
+                <p style="margin-top: 15px; color: var(--text-light);">Scan to view medical history, allergies, and
+                    emergency contacts in critical situations.</p>
+                <button class="btn btn-primary" style="margin-top: 10px;"><i class="fa-solid fa-download"></i> Download
+                    Health Card</button>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

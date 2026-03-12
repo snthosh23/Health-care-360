@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Health Monitoring - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar" style="background: #1e293b;">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='../index.html' style="color: white;">
+                <i class="fa-solid fa-microchip"></i> IoT Bio-Telemetry
+            </a>
+            <div style="font-weight: 600; color: white;">
+                <a href="patient.html" style="color: white;"><i class="fa-solid fa-arrow-left"></i> Back to
+                    Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: left; margin-bottom: 30px; color: var(--text);">Real-Time Vitals Stream (ESP32)</h2>
+
+        <div class="grid-cards">
+            <div class="card stat-card" style="border-top-color: var(--danger);">
+                <i class="fa-solid fa-heart-pulse"
+                    style="color: var(--danger); font-size: 3rem; margin-bottom: 10px;"></i>
+                <h3 id="heartRate" style="color: var(--danger); font-size: 3.5rem;">72 <span
+                        style="font-size: 1.5rem;">bpm</span></h3>
+                <p>Heart Rate</p>
+            </div>
+            <div class="card stat-card" style="border-top-color: var(--primary);">
+                <i class="fa-solid fa-lungs" style="color: var(--primary); font-size: 3rem; margin-bottom: 10px;"></i>
+                <h3 id="spo2" style="font-size: 3.5rem;">98 <span style="font-size: 1.5rem;">%</span></h3>
+                <p>SpO2 Level</p>
+            </div>
+            <div class="card stat-card" style="border-top-color: var(--accent);" id="fallStatusCard">
+                <i class="fa-solid fa-person-walking"
+                    style="color: var(--accent); font-size: 3rem; margin-bottom: 10px;" id="fallIcon"></i>
+                <h3 id="fallStatus" style="color: var(--accent); font-size: 2.5rem; margin-top: 15px;">Stable</h3>
+                <p>GY-521 Fall Status</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 30px; background: #0f172a;">
+            <h3 style="margin-bottom: 20px; color: white;"><i class="fa-solid fa-wave-square"></i> Live ECG Data
+                (Simulated)</h3>
+            <div
+                style="height: 250px; background: #000; border-radius: var(--radius); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <polyline
+                        points="0,150 40,150 60,80 80,220 100,150 200,150 220,150 240,80 260,220 280,150 400,150 420,80 440,220 460,150 600,150 620,80 640,220 660,150 800,150"
+                        style="fill:none;stroke:#10b981;stroke-width:3" transform="scale(2,1)" />
+                </svg>
+                <!-- Animation overlay to make line looks like moving -->
+                <div
+                    style="position: absolute; top:0; right: 0; width: 100%; height: 100%; background: linear-gradient(to right, transparent 50%, #000 100%); animation: scan 3s linear infinite;">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        @keyframes scan {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+
+    <script>
+        // Simulate real-time updates smoothly
+        setInterval(() => {
+            document.getElementById('heartRate').innerHTML = Math.floor(65 + Math.random() * 10) + ' <span style="font-size: 1.5rem;">bpm</span>';
+            const spo2 = Math.floor(96 + Math.random() * 4);
+            document.getElementById('spo2').innerHTML = spo2 + ' <span style="font-size: 1.5rem;">%</span>';
+        }, 3000);
+    </script>
+</body>
+
+</html>

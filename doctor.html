@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar">
+        <div class="container nav-container" style="max-width: 100%;">
+            <a class='logo' href='../index.html'>
+                <i class="fa-solid fa-stethoscope"></i> Doctor Portal
+            </a>
+            <div style="font-weight: 600; color: var(--primary);">
+                <i class="fa-solid fa-user-md" style="font-size: 1.5rem; vertical-align: middle;"></i> Dr. Smith
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fa-solid fa-calendar-days"></i> Appointments</a></li>
+                <li><a href="#"><i class="fa-solid fa-bed-pulse"></i> Patient Records</a></li>
+                <li><a href="iot_monitor.html"><i class="fa-solid fa-microchip"></i> Track Patient Live</a></li>
+                <li><a href="ai_doctor.html"><i class="fa-solid fa-robot"></i> AI Doctor</a></li>
+                <li><a href="../index.html" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i>
+                        Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2 style="text-align: left; margin-bottom: 30px; color: var(--text);">Doctor Dashboard</h2>
+
+            <div class="grid-cards">
+                <div class="card stat-card">
+                    <i class="fa-solid fa-users"
+                        style="color: var(--primary); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 0;">12</h3>
+                    <p>Total Patients Today</p>
+                </div>
+                <div class="card stat-card" style="border-top-color: var(--accent);">
+                    <i class="fa-solid fa-calendar-check"
+                        style="color: var(--accent); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--accent); margin-bottom: 0;">5</h3>
+                    <p>New Consultations</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">Queue: Upcoming Appointments</h3>
+                <ul style="list-style: none;">
+                    <li
+                        style="padding: 15px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 1.1rem;">John Doe</strong>
+                            <span class="badge" style="margin-bottom: 0; margin-left: 10px;">10:00 AM</span>
+                        </div>
+                        <button class="btn btn-primary" style="padding: 8px 15px;"><i class="fa-solid fa-eye"></i> View
+                            File</button>
+                    </li>
+                    <li style="padding: 15px 0; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 1.1rem;">Jane Smith</strong>
+                            <span class="badge"
+                                style="margin-bottom: 0; margin-left: 10px; background: rgba(16, 185, 129, 0.1); color: var(--accent);">11:30
+                                AM</span>
+                        </div>
+                        <button class="btn btn-primary" style="padding: 8px 15px;"><i class="fa-solid fa-eye"></i> View
+                            File</button>
+                    </li>
+                </ul>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

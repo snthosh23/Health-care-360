@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeGuards 360 | Your Health, Our Priority</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a class='logo' href='index.html'>
+                <i class="fa-solid fa-heart-pulse"></i> LifeGuards 360
+            </a>
+            <ul class="nav-links">
+                <li><a class='active' href='index.html'>Home</a></li>
+                <li><a href='dashboards/patient.html'>Patient</a></li>
+                <li><a href='dashboards/doctor.html'>Doctor</a></li>
+                <li><a href='dashboards/iot_monitor.html'>IoT Monitor</a></li>
+                <li><a href='dashboards/ai_doctor.html'>AI Doctor</a></li>
+                <li><a href='dashboards/admin.html'>Admin</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-danger" id="navEmergencyBtn" style="padding: 10px 20px; animation: none;">
+                    <i class="fa-solid fa-ambulance"></i> SOS
+                </button>
+            </div>
+            <div class="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">Emergency Platform
+                    360</span>
+                <h1>Your Health,<br>Our <span class="highlight">Priority</span></h1>
+                <p>Experience world-class healthcare with our expert doctors, real-time IoT monitoring, and rapid
+                    emergency tracking platform.</p>
+                <div class="hero-buttons">
+                    <a class='btn btn-primary' href='dashboards/patient.html'>Book Appointment</a>
+                    <button class='btn btn-danger' id="emergencyBtn">
+                        <i class="fa-solid fa-phone-volume"></i> Emergency SOS
+                    </button>
+                </div>
+
+                <div style="margin-top: 2.5rem; display: flex; align-items: center; gap: 15px;">
+                    <button id="activateVoice" class="btn btn-primary mic-btn"
+                        title="Click and say 'Book Doctor' or 'Emergency'">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <div>
+                        <h4 style="margin: 0; font-size: 1rem;">Voice Activated</h4>
+                        <p style="margin: 0; font-size: 0.8rem;">Tap Mic & Say: "Emergency"</p>
+                    </div>
+                </div>
+                <div class="hero-stats"
+                    style="display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.05);">
+                    <div class="stat-item">
+                        <h3 data-target="1500" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0;">0+
+                        </h3>
+                        <p style="color: var(--text-light);">Patients Saved</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 data-target="50" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0;">0+</h3>
+                        <p style="color: var(--text-light);">Expert Doctors</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 data-target="120" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0;">0+
+                        </h3>
+                        <p style="color: var(--text-light);">Ambulances</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <div class="floating-card card-1">
+                        <i class="fa-solid fa-microchip"></i>
+                        <div>
+                            <h4>IoT Live Vitals</h4>
+                            <p>Real-Time Monitoring</p>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fa-solid fa-truck-medical"></i>
+                        <div>
+                            <h4>GPS Tracking</h4>
+                            <p>Active Ambulance Live</p>
+                        </div>
+                    </div>
+                    <img src="img/hero.png" alt="Medical Platform UI" class="main-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Choose LifeGuards 360</h2>
+                <div class="separator"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3>Find Specialists</h3>
+                    <p>Book secure appointments with top doctors in your area instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-truck-medical" style="color: var(--danger);"></i>
+                    </div>
+                    <h3>Emergency Tracking</h3>
+                    <p>Trigger an SOS & track ambulances live with Google Maps sync.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-bed-pulse"></i>
+                    </div>
+                    <h3>IoT Integration</h3>
+                    <p>ESP32 connectivity for constant Heart Rate & Fall Detection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <h3>Digital QR Identity</h3>
+                    <p>Store your full medical history & prescriptions securely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #0f172a; color: white; padding: 4rem 0 2rem;">
+        <div class="container" style="text-align: center;">
+            <a href="#" class="logo" style="justify-content: center; color: white; margin-bottom: 20px;">
+                <i class="fa-solid fa-heart-pulse"></i> LifeGuards 360
+            </a>
+            <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 2rem;">
+                Providing premium healthcare emergency services with a focus on fast response and advanced medical IoT
+                integration.
+            </p>
+            <p style="color: #64748b; font-size: 0.9rem;">&copy; 2026 LifeGuards 360. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="voice-status">
+        <i class="fa-solid fa-microphone-lines" style="color: var(--accent); margin-right: 10px;"></i>
+        <span>Listening...</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/voice.js"></script>
+    <script>
+        // Bind secondary SOS button on navbar
+        document.getElementById('navEmergencyBtn')?.addEventListener('click', () => {
+            document.getElementById('emergencyBtn')?.click();
+        });
+    </script>
+</body>
+
+</html>

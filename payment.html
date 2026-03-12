@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Booking Server - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: var(--background); display: flex; flex-direction: column; min-height: 100vh;">
+    <!-- Minimal Header for Checkout -->
+    <nav class="navbar" style="border-bottom: 1px solid var(--border);">
+        <div class="container nav-container" style="justify-content: center;">
+            <a class='logo' href='../index.html'>
+                <i class="fa-solid fa-lock" style="color: var(--accent);"></i> Secure Checkout
+            </a>
+        </div>
+    </nav>
+
+    <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
+        <div class="card"
+            style="max-width: 800px; width: 100%; display: flex; flex-wrap: wrap; padding: 0; overflow: hidden;">
+
+            <!-- Left Side: Order Summary -->
+            <div
+                style="flex: 1; min-width: 300px; background: #f8fafc; padding: 40px; border-right: 1px solid var(--border);">
+                <h3 style="margin-bottom: 25px; color: var(--text);">Appointment Summary</h3>
+                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 25px;">
+                    <div
+                        style="width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div>
+                        <h4 id="summary-doc" style="margin-bottom: 5px;">Doctor Name</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">Online Consultation</p>
+                    </div>
+                </div>
+
+                <div
+                    style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 15px 0; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: var(--text-light);">Subtotal</span>
+                        <span style="font-weight: 500;" id="summary-sub">$0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-light);">Platform Fee</span>
+                        <span style="font-weight: 500;">$5.00</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 600; font-size: 1.1rem;">Total Amount</span>
+                    <span style="font-weight: 700; font-size: 1.5rem; color: var(--primary);"
+                        id="summary-total">$0.00</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Payment Form -->
+            <div style="flex: 1; min-width: 300px; padding: 40px; background: white;">
+                <h3 style="margin-bottom: 25px; color: var(--text);">Payment Details</h3>
+
+                <form id="payment-form">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-size: 0.9rem; color: var(--text-light);">Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required
+                            style="background: #f8fafc;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="font-size: 0.9rem; color: var(--text-light);">Card Number</label>
+                        <div style="position: relative;">
+                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19"
+                                required style="background: #f8fafc; padding-right: 40px;">
+                            <i class="fa-brands fa-cc-visa"
+                                style="position: absolute; right: 15px; top: 15px; color: #1a1f36; font-size: 1.2rem;"></i>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label style="font-size: 0.9rem; color: var(--text-light);">Expiry (MM/YY)</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required
+                                style="background: #f8fafc;">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label style="font-size: 0.9rem; color: var(--text-light);">CVC</label>
+                            <input type="password" class="form-control" placeholder="123" maxlength="3" required
+                                style="background: #f8fafc;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 15px;">
+                        <i class="fa-solid fa-lock"></i> Pay <span id="btn-total">$0.00</span>
+                    </button>
+
+                    <button type="button" onclick="history.back()" class="btn btn-outline"
+                        style="width: 100%; margin-top: 10px; border: none;">
+                        Cancel Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Extract URL Parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const doctorName = urlParams.get('doctor') || 'Consultation';
+        const fee = parseFloat(urlParams.get('fee')) || 0;
+        const total = fee + 5; // adding 5 dollars platform fee
+
+        // Update DOM
+        document.getElementById('summary-doc').innerText = doctorName;
+        document.getElementById('summary-sub').innerText = `$${fee.toFixed(2)}`;
+        document.getElementById('summary-total').innerText = `$${total.toFixed(2)}`;
+        document.getElementById('btn-total').innerText = `$${total.toFixed(2)}`;
+
+        // Handle Form Submission Illusion
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+            btn.style.opacity = '0.7';
+
+            // Artificial delay for realism
+            setTimeout(() => {
+                alert(`Success! Your appointment with ${doctorName} has been fully booked and paid for.`);
+                window.location.href = 'patient.html';
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Guardian - LifeGuards 360</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Marked.js for Markdown Parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 120px);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header i {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--background);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 20px;
+            animation: fadeIn 0.3s ease-in-out;
+            line-height: 1.5;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: var(--surface);
+            color: var(--text);
+            border-bottom-left-radius: 5px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        /* Markdown generated content styles */
+        .message.bot p {
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .message.bot p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message.bot ul,
+        .message.bot ol {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .message.bot strong {
+            color: var(--primary-dark);
+        }
+
+        .message.bot h3,
+        .message.bot h4 {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
+        }
+
+        .chat-input-area {
+            padding: 20px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .chat-input-area button:hover {
+            transform: scale(1.05);
+            background: var(--primary-dark);
+        }
+
+        .typing-indicator {
+            align-self: flex-start;
+            background: var(--surface);
+            padding: 15px 20px;
+            border-radius: 20px;
+            border-bottom-left-radius: 5px;
+            display: none;
+            gap: 5px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        /* Microphone Button & Animation */
+        .mic-btn-chat {
+            background: var(--surface) !important;
+            color: var(--text-light) !important;
+            border: 2px solid var(--border) !important;
+            box-shadow: none !important;
+        }
+
+        .mic-btn-chat:hover {
+            color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            background: var(--surface) !important;
+            transform: scale(1.05) !important;
+        }
+
+        .mic-btn-chat.recording {
+            background: var(--danger) !important;
+            color: white !important;
+            border-color: var(--danger) !important;
+            animation: pulse-danger 1.5s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Disclaimer badge */
+        .disclaimer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        /* Triage Modal Styles */
+        .triage-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .triage-content {
+            background: var(--surface);
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.5s ease;
+        }
+
+        .triage-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .triage-modal.hidden .triage-content {
+            transform: translateY(-50px);
+        }
+
+        .triage-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .triage-header h2 {
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .triage-header p {
+            color: var(--text-light);
+        }
+
+        .triage-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .triage-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .triage-form input[type="text"],
+        .triage-form input[type="number"],
+        .triage-form select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .triage-form input:focus,
+        .triage-form select:focus {
+            border-color: var(--primary);
+        }
+
+        .severity-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .severity-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .emergency-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(239, 68, 68, 0.95);
+            border-radius: var(--radius);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body style="background: var(--background);">
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a class='logo' href='../index.html'>
+                <i class="fa-solid fa-heart-pulse"></i> LifeGuards 360
+            </a>
+            <ul class="nav-links">
+                <li><a href='../index.html'>Home</a></li>
+                <li><a href='patient.html'>Patient</a></li>
+                <li><a href='doctor.html'>Doctor</a></li>
+                <li><a href='iot_monitor.html'>IoT Monitor</a></li>
+                <li><a class='active' href='ai_doctor.html'>AI Doctor</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Symptom Triage Modal -->
+    <div id="triageModal" class="triage-modal">
+        <div class="triage-content">
+            <div id="emergencyOverlay" class="emergency-overlay">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 4rem; margin-bottom: 15px;"></i>
+                <h2>Critical Emergency Detected!</h2>
+                <p>Your symptoms indicate a potentially life-threatening emergency.</p>
+                <p>Do not wait for AI advice.</p>
+                <button class="btn btn-danger" style="margin-top: 20px;"
+                    onclick="window.location.href='emergency_monitor.html'">
+                    Go to Emergency SOS Live
+                </button>
+            </div>
+
+            <div class="triage-header">
+                <h2>Health Triage</h2>
+                <p>Help LifeGuard AI understand your context</p>
+            </div>
+            <form id="triageForm" class="triage-form">
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Age</label>
+                        <input type="number" id="triageAge" required min="1" max="150" placeholder="E.g. 34">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Gender</label>
+                        <select id="triageGender" required>
+                            <option value="">Select...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Symptom</label>
+                    <input type="text" id="triageSymptom" required placeholder="E.g. Chest pain, Fever, Stomach ache">
+                </div>
+
+                <div class="form-group">
+                    <label>Duration</label>
+                    <select id="triageDuration" required>
+                        <option value="Less than 24 hours">Less than 24 hours</option>
+                        <option value="1 to 3 days">1 to 3 days</option>
+                        <option value="About a week">About a week</option>
+                        <option value="More than a week">More than a week</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Severity (1 = Mild, 10 = Severe)</label>
+                    <input type="range" id="triageSeverity" class="severity-slider" min="1" max="10" value="5"
+                        oninput="document.getElementById('severityVal').innerText = this.value">
+                    <div class="severity-labels">
+                        <span>Mild</span>
+                        <span id="severityVal" style="font-weight: bold; color: var(--primary);">5</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Pre-existing Conditions (Optional)</label>
+                    <input type="text" id="triageConditions" placeholder="E.g. Asthma, Diabetes. Leave blank if none.">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Start AI
+                    Consultation <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="chat-container">
+            <div class="chat-header">
+                <i class="fa-solid fa-robot"></i>
+                <div>
+                    <h2 style="color: white; margin: 0; font-size: 1.5rem;">AI Health Guardian</h2>
+                    <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Your Premium Virtual Medical Assistant</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="disclaimer">
+                    <i class="fa-solid fa-circle-info"></i> The AI Guardian provides general advice only and is not a
+                    substitute for professional medical care.
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="chat-input-area">
+                <button id="micBtn" class="mic-btn-chat" title="Hold to speak or Click to toggle">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <input type="text" id="userInput" placeholder="Type or speak your health question here..."
+                    onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()" id="sendBtn" title="Send Message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const sendBtn = document.getElementById('sendBtn');
+
+        let chatHistory = [];
+
+        // --- Triage Logic ---
+        const triageModal = document.getElementById('triageModal');
+        const triageForm = document.getElementById('triageForm');
+        const emergencyOverlay = document.getElementById('emergencyOverlay');
+
+        triageForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const age = document.getElementById('triageAge').value;
+            const gender = document.getElementById('triageGender').value;
+            const symptom = document.getElementById('triageSymptom').value;
+            const duration = document.getElementById('triageDuration').value;
+            const severity = parseInt(document.getElementById('triageSeverity').value);
+            const conditions = document.getElementById('triageConditions').value || "None";
+
+            // Red Flag Safety Checks
+            const highRiskKeywords = ['chest pain', 'heart attack', 'breathing', 'breath', 'stroke', 'unconscious', 'bleeding heavily', 'suicide', 'kill'];
+            const isHighRisk = highRiskKeywords.some(keyword => symptom.toLowerCase().includes(keyword));
+
+            if (severity >= 9 || isHighRisk) {
+                // Trigger Emergency Lockdown
+                emergencyOverlay.style.display = 'flex';
+                return;
+            }
+
+            // Hide Triage Modal
+            triageModal.classList.add('hidden');
+            setTimeout(() => { triageModal.style.display = 'none'; }, 500);
+
+            // Print summary to chat so user sees what was submitted
+            const triageSummary = `**[Patient Triage Data Submitted]**\n- **Age/Gender:** ${age} ${gender}\n- **Symptom:** ${symptom}\n- **Duration:** ${duration}\n- **Severity:** ${severity}/10\n- **Pre-existing Conditions:** ${conditions}`;
+            appendMessage(triageSummary, 'user');
+
+            // Construct the actual hidden context prompt sent behind the scenes
+            const contextPrompt = `I am a ${age}-year-old ${gender}. My primary complaint is: ${symptom}, which has lasted for ${duration}. I rate its severity as ${severity} out of 10. My pre-existing conditions are: ${conditions}. Can you please start the consultation by addressing these specific details directly?`;
+
+            sendInitialContext(contextPrompt, triageSummary);
+        });
+
+        async function sendInitialContext(prompt, displayedText) {
+            typingIndicator.style.display = 'flex';
+            chatMessages.appendChild(typingIndicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            userInput.disabled = true;
+            sendBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:5000/api/ai/chat/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    // Injecting context prompt as the initial user message behind the scenes
+                    body: JSON.stringify({ message: prompt, history: [] })
+                });
+
+                const data = await response.json();
+                typingIndicator.style.display = 'none';
+
+                if (response.ok && data.reply) {
+                    appendMessage(data.reply, 'bot');
+                    // Sync the history using the actual context text sent
+                    chatHistory.push({ role: 'user', text: prompt });
+                    chatHistory.push({ role: 'model', text: data.reply });
+                    speakResponse(data.reply);
+                } else {
+                    appendMessage("Error processing triage data. Please refresh and try again.", 'bot');
+                }
+            } catch (err) {
+                typingIndicator.style.display = 'none';
+                appendMessage("Network error.", 'bot');
+            } finally {
+                userInput.disabled = false;
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+
+            if (sender === 'bot') {
+                // Use marked.js to render markdown for bot safely
+                msgDiv.innerHTML = marked.parse(text);
+            } else {
+                // Escape user text to prevent XSS
+                const tempDiv = document.createElement('div');
+                tempDiv.textContent = text;
+                msgDiv.innerHTML = tempDiv.innerHTML.replace(/\n/g, '<br>');
+            }
+
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // --- Text to Speech Helper ---
+        function speakResponse(text) {
+            if (!window.speechSynthesis) return;
+            // Stop any ongoing speech
+            window.speechSynthesis.cancel();
+
+            // Strip markdown formatting for cleaner speech reading
+            const cleanText = text.replace(/[*#_`~>]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+            utterance.lang = 'en-US';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Append user message
+            appendMessage(text, 'user');
+            userInput.value = '';
+
+            // Show typing indicator
+            typingIndicator.style.display = 'flex';
+            chatMessages.appendChild(typingIndicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Disable input temporarily
+            userInput.disabled = true;
+            sendBtn.disabled = true;
+
+            try {
+                // Send to backend
+                const response = await fetch('http://localhost:5000/api/ai/chat/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, history: chatHistory })
+                });
+
+                const data = await response.json();
+
+                // Hide typing
+                typingIndicator.style.display = 'none';
+
+                if (response.ok && data.reply) {
+                    appendMessage(data.reply, 'bot');
+                    // Store in history
+                    chatHistory.push({ role: 'user', text: text });
+                    chatHistory.push({ role: 'model', text: data.reply });
+                    // Optional: Speak the response
+                    speakResponse(data.reply);
+                } else {
+                    appendMessage(data.error || "I'm having trouble connecting right now. Please try again later.", 'bot');
+                }
+            } catch (err) {
+                console.error('Error:', err);
+                typingIndicator.style.display = 'none';
+                appendMessage("Network error. Please make sure the backend server and LifeGuards API are running.", 'bot');
+            } finally {
+                // Re-enable input
+                userInput.disabled = false;
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // --- Speech Recognition Setup ---
+        const micBtn = document.getElementById('micBtn');
+        let recognition;
+        let isRecording = false;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                isRecording = true;
+                micBtn.classList.add('recording');
+                userInput.placeholder = 'Listening...';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                userInput.value += (userInput.value ? ' ' : '') + transcript;
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech Recognition Error:', event.error);
+                isRecording = false;
+                micBtn.classList.remove('recording');
+                userInput.placeholder = 'Type or speak your health question here...';
+            };
+
+            recognition.onend = () => {
+                isRecording = false;
+                micBtn.classList.remove('recording');
+                userInput.placeholder = 'Type or speak your health question here...';
+                // Automatically focus input so user can edit or send
+                userInput.focus();
+            };
+
+            micBtn.addEventListener('click', () => {
+                if (isRecording) {
+                    recognition.stop();
+                } else {
+                    recognition.start();
+                }
+            });
+        } else {
+            console.warn("Speech Recognition API is not supported in this browser.");
+            micBtn.style.display = 'none'; // Hide if not supported
+        }
+    </script>
+</body>
+
+</html>
